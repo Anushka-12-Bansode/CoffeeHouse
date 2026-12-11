@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoffeeHouse</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: beige;
+        }
+
+        /* Ensures sticky navbar works reliably */
+        .parent {
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+            width: 100%;
+        }
+
+        .fw-bold {
+            color: rgb(206, 150, 77);
+        }
+
+        .fa-solid {
+            color: indianred;
+        }
+
+        .navbar {
+            background-color: antiquewhite;
+            display: flex;
+            padding: 5px;
+        }
+
+        .btn-icon {
+            background-color: brown;
+        }
+
+        .drawer-body {
+            background-color: antiquewhite;
+        }
+
+        .drawer-body .btn-solid{
+          background-color: brown;
+          border: brown;
+        }
+
+        .drawer-header {
+            background-color: brown;
+        }
+
+        .form-control {
+            background-color: beige;
+        }
+
+        .nav-link {
+            color: black;
+        }
+
+        .container {
+            margin-top: 50px;
+            margin-bottom: 50px;
+            padding: 10px;
+        }
+
+        .card-body{
+            padding: 15px;
+        }
+
+        .card-grid .card {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            background-color: burlywood;
+        }
+
+        .card-grid .card-img-top {
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card-title, .card-text{
+            color: black;
+        }
+
+        .btn-solid{
+            background-color: brown;
+            border-color: brown;
+        }
+
+        footer {
+            background-color: antiquewhite;
+            width: 100%;
+            padding: 25px 0;
+            margin: auto 0 0 0; /* Top auto pushes to bottom; 0 right, bottom, left */
+            color: brown;
+            text-align: center;
+        }
+
+        footer p {
+            margin-bottom: 6px;
+        }
+    </style>
+</head>
+<body>
+<div class="parent sticky-top">
+  <nav class="navbar md:navbar-expand bg-1">
+    <div class="container-fluid">
+      <!-- Updated href="#" to href="index.html" so clicking the logo goes Home -->
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <i class="fa-solid fa-mug-hot fa-xl"></i>
+        <span class="fw-bold">CoffeeHouse</span>
+      </a>
+      <button class="btn-icon navbar-toggler ms-auto" type="button" data-bs-toggle="drawer" data-bs-target="#navbarDrawer" aria-controls="navbarDrawer" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon" aria-hidden="true"></span>
+      </button>
+      <dialog class="drawer drawer-end" tabindex="-1" id="navbarDrawer" aria-labelledby="navbarDrawerLabel">
+        <div class="drawer-header">
+          <h5 class="drawer-title" id="navbarDrawerLabel">Menu</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+        </div>
+        <div class="drawer-body mb-2 md:mb-0">
+          <ul class="nav navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="About.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="Contact.html">Contact</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="Menu.html">Menu</a>
+            </li>
+          </ul>
+            <a href="login.html" class="btn-solid theme-primary">Login</a>
+        </div>
+      </dialog>
+    </div> <!-- Added missing closing tag for container-fluid -->
+  </nav>
+</div>
+
+<div class="container card-grid">
+    <div class="row g-4 justify-content-center align-items-stretch">
+        <!-- Card 1 -->
+        <div class="col-12 sm:col-12 md:col-6 lg:col-3">
+            <section class="card h-100">
+                <img src="blog-greek-coffee-recipe-at-home-cover_f67cef7e-cca4-477e-9ea1-900893ff3e9c.webp"
+                    class="card-img-top" alt="Espresso Coffee">
+                <div class="card-body d-flex flex-column justify-content-between align-items-center text-center">
+                    <div>
+                        <h4 class="card-title">Espresso</h4>
+                        <p class="card-text">Specially for you</p>
+                    </div>
+                    <a href="#" class="btn-solid theme-primary mt-2">Order now</a>
+                </div>
+            </section>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-12 sm:col-12 md:col-6 lg:col-3">
+            <section class="card h-100">
+                <img src="blog-greek-coffee-recipe-at-home-cover_f67cef7e-cca4-477e-9ea1-900893ff3e9c.webp"
+                    class="card-img-top" alt="Espresso Coffee">
+                <div class="card-body d-flex flex-column justify-content-between align-items-center text-center">
+                    <div>
+                        <h4 class="card-title">Espresso</h4>
+                        <p class="card-text">Specially for you</p>
+                    </div>
+                    <a href="#" class="btn-solid theme-primary mt-2">Order now</a>
+                </div>
+            </section>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col-12 sm:col-12 md:col-6 lg:col-3">
+            <section class="card h-100">
+                <img src="blog-greek-coffee-recipe-at-home-cover_f67cef7e-cca4-477e-9ea1-900893ff3e9c.webp"
+                    class="card-img-top" alt="Espresso Coffee">
+                <div class="card-body d-flex flex-column justify-content-between align-items-center text-center">
+                    <div>
+                        <h4 class="card-title">Espresso</h4>
+                        <p class="card-text">Specially for you</p>
+                    </div>
+                    <a href="#" class="btn-solid theme-primary mt-2">Order now</a>
+                </div>
+            </section>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="col-12 sm:col-12 md:col-6 lg:col-3">
+            <section class="card h-100">
+                <img src="blog-greek-coffee-recipe-at-home-cover_f67cef7e-cca4-477e-9ea1-900893ff3e9c.webp"
+                    class="card-img-top" alt="Espresso Coffee">
+                <div class="card-body d-flex flex-column justify-content-between align-items-center text-center">
+                    <div>
+                        <h4 class="card-title">Espresso</h4>
+                        <p class="card-text">Specially for you</p>
+                    </div>
+                    <a href="#" class="btn-solid theme-primary mt-2">Order now</a>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-2 justify-content-center align-items-stretch">
+        <!-- Card 5 -->
+        <div class="col-12 sm:col-12 md:col-6 lg:col-3">
+            <section class="card h-100">
+                <img src="blog-greek-coffee-recipe-at-home-cover_f67cef7e-cca4-477e-9ea1-900893ff3e9c.webp"
+                    class="card-img-top" alt="Espresso Coffee">
+                <div class="card-body d-flex flex-column justify-content-between align-items-center text-center">
+                    <div>
+                        <h4 class="card-title">Espresso</h4>
+                        <p class="card-text">Specially for you</p>
+                    </div>
+                    <a href="#" class="btn-solid theme-primary mt-2">Order now</a>
+                </div>
+            </section>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="col-12 sm:col-12 md:col-6 lg:col-3">
+            <section class="card h-100">
+                <img src="blog-greek-coffee-recipe-at-home-cover_f67cef7e-cca4-477e-9ea1-900893ff3e9c.webp"
+                    class="card-img-top" alt="Espresso Coffee">
+                <div class="card-body d-flex flex-column justify-content-between align-items-center text-center">
+                    <div>
+                        <h4 class="card-title">Espresso</h4>
+                        <p class="card-text">Specially for you</p>
+                    </div>
+                    <a href="#" class="btn-solid theme-primary mt-2">Order now</a>
+                </div>
+            </section>
+        </div>
+
+        <!-- Card 7 -->
+        <div class="col-12 sm:col-12 md:col-6 lg:col-3">
+            <section class="card h-100">
+                <img src="blog-greek-coffee-recipe-at-home-cover_f67cef7e-cca4-477e-9ea1-900893ff3e9c.webp"
+                    class="card-img-top" alt="Espresso Coffee">
+                <div class="card-body d-flex flex-column justify-content-between align-items-center text-center">
+                    <div>
+                        <h4 class="card-title">Espresso</h4>
+                        <p class="card-text">Specially for you</p>
+                    </div>
+                    <a href="#" class="btn-solid theme-primary mt-2">Order now</a>
+                </div>
+            </section>
+        </div>
+
+        <!-- Card 8 -->
+        <div class="col-12 sm:col-12 md:col-6 lg:col-3">
+            <section class="card h-100">
+                <img src="blog-greek-coffee-recipe-at-home-cover_f67cef7e-cca4-477e-9ea1-900893ff3e9c.webp"
+                    class="card-img-top" alt="Espresso Coffee">
+                <div class="card-body d-flex flex-column justify-content-between align-items-center text-center">
+                    <div>
+                        <h4 class="card-title">Espresso</h4>
+                        <p class="card-text">Specially for you</p>
+                    </div>
+                    <a href="#" class="btn-solid theme-primary mt-2">Order now</a>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+
+<footer>
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col">
+        <h5>Hours &amp; Location</h5>
+        <p>Mon–Fri: 7:00 AM – 8:00 PM</p>
+        <p>Sat–Sun: 8:00 AM – 9:00 PM</p>
+        <p>Kalyani Nagar, Pune City</p>
+        <p class="mt-3 mb-0">CoffeeHouse copyright@2026</p>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

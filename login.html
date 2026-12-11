@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoffeeHouse - Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: beige;
+        }
+
+        /* Sticky Navbar */
+        .parent {
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+            width: 100%;
+        }
+
+        .fw-bold {
+            color: rgb(206, 150, 77);
+        }
+
+        .fa-solid {
+            color: indianred;
+        }
+
+        .navbar {
+            background-color: antiquewhite;
+            display: flex;
+            padding: 5px;
+        }
+
+        .btn-icon {
+            background-color: brown;
+        }
+
+        .drawer-body {
+            background-color: antiquewhite;
+        }
+
+        .drawer-header {
+            background-color: brown;
+        }
+
+        .nav-link {
+            color: black;
+        }
+
+        /* Login Card Styling */
+        .login-box {
+            border: 2px solid burlywood;
+            border-radius: 10px;
+            background-color: antiquewhite;
+            padding: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .login-box h3 {
+            color: brown;
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .login-box form {
+            background-color: burlywood;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: left;
+        }
+
+        .form-label {
+            color: darkred;
+            font-weight: 600;
+        }
+
+        .form-control {
+            background-color: beige;
+            border: 1px solid brown;
+        }
+
+        .form-control:focus {
+            background-color: #fffdf7;
+            border-color: darkred;
+            box-shadow: 0 0 0 0.2rem rgba(139, 0, 0, 0.2);
+        }
+
+        .btn-solid {
+            color: white;
+            background-color: darkred;
+            border: 2px solid brown;
+            padding: 8px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-solid:hover {
+            background-color: brown;
+        }
+
+        .login-links a {
+            color: darkred;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .login-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background-color: antiquewhite;
+            width: 100%;
+            padding: 25px 0;
+            margin: auto 0 0 0;
+            color: brown;
+            text-align: center;
+        }
+
+        footer p {
+            margin-bottom: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="parent sticky-top">
+  <nav class="navbar md:navbar-expand bg-1">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <i class="fa-solid fa-mug-hot fa-xl"></i>
+        <span class="fw-bold">CoffeeHouse</span>
+      </a>
+      <button class="btn-icon navbar-toggler ms-auto" type="button" data-bs-toggle="drawer" data-bs-target="#navbarDrawer" aria-controls="navbarDrawer" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon" aria-hidden="true"></span>
+      </button>
+      <dialog class="drawer drawer-end" tabindex="-1" id="navbarDrawer" aria-labelledby="navbarDrawerLabel">
+        <div class="drawer-header">
+          <h5 class="drawer-title" id="navbarDrawerLabel">Menu</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+        </div>
+        <div class="drawer-body mb-2 md:mb-0">
+          <ul class="nav navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="About.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="Contact.html">Contact</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="Menu.html">Menu</a>
+            </li>
+          </ul>
+        </div>
+      </dialog>
+    </div>
+  </nav>
+</div>
+
+<!-- Login Section -->
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-sm-10 col-md-6 col-lg-4">
+      <div class="login-box text-center">
+        <h3><i class="fa-solid fa-mug-hot me-2"></i>Welcome Back</h3>
+        
+        <form action="index.html" method="get">
+          <div class="mb-3">
+            <label for="loginEmail" class="form-label">Email Address</label>
+            <input type="email" class="form-control" id="loginEmail" placeholder="you@example.com" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="loginPassword" class="form-label">Password</label>
+            <input type="password" class="form-control" id="loginPassword" placeholder="Enter your password" required>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mb-3 login-links">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="rememberMe">
+              <label class="form-check-label text-dark" for="rememberMe" style="font-size: 0.9rem;">
+                Remember me
+              </label>
+            </div>
+            <a href="#">Forgot password?</a>
+          </div>
+
+          <div class="text-center">
+            <button type="submit" class="btn-solid w-100">Login</button>
+          </div>
+
+          <div class="text-center mt-3 login-links">
+            <span class="text-dark" style="font-size: 0.9rem;">Don't have an account? </span>
+            <a href="#" class="fw-semibold">Sign up</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col">
+        <h5>Hours &amp; Location</h5>
+        <p>Mon–Fri: 7:00 AM – 8:00 PM</p>
+        <p>Sat–Sun: 8:00 AM – 9:00 PM</p>
+        <p>Kalyani Nagar, Pune City</p>
+        <p class="mt-3 mb-0">CoffeeHouse copyright@2026</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
