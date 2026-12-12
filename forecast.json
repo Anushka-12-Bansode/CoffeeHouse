@@ -1,0 +1,41 @@
+{
+  "total_tables": 15,
+  "week": {
+    "labels": [
+      "Sat",
+      "Sun",
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri"
+    ],
+    "available": [
+      5,
+      3,
+      8,
+      10,
+      9,
+      7,
+      5
+    ]
+  },
+  "month": {
+    "labels": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun"
+    ],
+    "available": [
+      3,
+      7,
+      8,
+      5,
+      3,
+      5
+    ]
+  }
+}

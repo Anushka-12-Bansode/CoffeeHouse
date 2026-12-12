@@ -205,6 +205,117 @@
   </div>
 </div>
 
+<!-- Add Chart.js in <head> -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Table Availability Forecast Card -->
+<div class="container my-4">
+  <div class="p-4 rounded-3" style="background-color: antiquewhite; border: 2px solid burlywood;">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+      <div>
+        <h4 style="color: brown; font-family: Cambria, Georgia, serif; font-weight: bold; margin: 0;">
+          <i class="fa-solid fa-chart-column me-2"></i>Table Availability Forecast
+        </h4>
+        <small style="color: darkred;">AI-predicted open tables (Total Capacity: 15 Tables)</small>
+      </div>
+
+      <!-- Toggle View: This Week vs. Next 6 Months -->
+      <div class="btn-group mt-2 mt-md-0" role="group" aria-label="Forecast View">
+        <button type="button" class="btn btn-sm text-white" style="background-color: darkred;" onclick="updateForecast('week')">
+          Weekly View
+        </button>
+        <button type="button" class="btn btn-sm text-white" style="background-color: brown;" onclick="updateForecast('month')">
+          6-Month Outlook
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Day-by-Day Status Pills -->
+    <div id="forecastBadges" class="row g-2 mb-3 text-center"></div>
+
+    <!-- Forecast Bar Chart -->
+    <div style="background-color: beige; padding: 15px; border-radius: 8px; border: 1px solid burlywood;">
+      <canvas id="availabilityChart" height="110"></canvas>
+    </div>
+  </div>
+</div>
+
+<script>
+  const totalTables = 15;
+
+  // Sample outputs from your Prophet / XGBoost model (Available Tables)
+  const forecastData = {
+    week: {
+      labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+      available: [12, 11, 10, 9, 5, 3, 4]
+    },
+    month: {
+      labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+      available: [9, 8, 10, 11, 7, 6]
+    }
+  };
+
+  function getStatusBadge(openTables) {
+    if (openTables >= 9) return { text: 'High Availability', bg: '#2e7d32' };
+    if (openTables >= 5) return { text: 'Moderate', bg: '#d97706' };
+    return { text: 'Filling Fast', bg: '#8b0000' };
+  }
+
+  function renderBadges(labels, available) {
+    const container = document.getElementById('forecastBadges');
+    container.innerHTML = labels.map((label, i) => {
+      const open = available[i];
+      const status = getStatusBadge(open);
+      return `
+        <div class="col">
+          <div class="p-2 rounded" style="background-color: beige; border: 1px solid burlywood;">
+            <div class="fw-bold" style="color: brown;">${label}</div>
+            <div style="font-size: 1.1rem; font-weight: 700; color: darkred;">${open}/${totalTables}</div>
+            <span class="badge" style="background-color: ${status.bg}; font-size: 0.7rem;">${status.text}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  const ctx = document.getElementById('availabilityChart').getContext('2d');
+  const availabilityChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: forecastData.week.labels,
+      datasets: [{
+        label: 'Predicted Available Tables',
+        data: forecastData.week.available,
+        backgroundColor: 'rgba(139, 0, 0, 0.75)',
+        borderColor: 'brown',
+        borderWidth: 1,
+        borderRadius: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      scales: {
+        y: {
+          beginAtZero: true,
+          max: totalTables,
+          title: { display: true, text: 'Open Tables', color: 'brown' }
+        }
+      }
+    }
+  });
+
+  function updateForecast(period) {
+    const selected = forecastData[period];
+    availabilityChart.data.labels = selected.labels;
+    availabilityChart.data.datasets[0].data = selected.available;
+    availabilityChart.update();
+    renderBadges(selected.labels, selected.available);
+  }
+
+  // Initialize with Weekly View
+  updateForecast('week');
+</script>
+
 <footer>
   <div class="container-fluid">
     <div class="row">
